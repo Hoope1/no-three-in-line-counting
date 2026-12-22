@@ -8,7 +8,7 @@ The original manuscript, LaTeX source, documentation, original descriptive mater
 
 ## Verification programs
 
-The four Python files, [check_files.py](check_files.py), [certificate/verify.py](certificate/verify.py), [certificate/geometry.py](certificate/geometry.py) and [certificate/check_curve.py](certificate/check_curve.py), are available under the [MIT License](licenses/MIT.txt). Preserve the copyright and permission notice in copies or substantial portions of the software. The distribution contains certificate checks and no production search or optimization software.
+The five Python files, [check_files.py](check_files.py), [certificate/verify.py](certificate/verify.py), [certificate/geometry.py](certificate/geometry.py), [certificate/check_curve.py](certificate/check_curve.py) and [certificate/lower.py](certificate/lower.py), are available under the [MIT License](licenses/MIT.txt). Preserve the copyright and permission notice in copies or substantial portions of the software. The distribution contains certificate checks and no production search or optimization software.
 
 ## External material
 
@@ -16,6 +16,6 @@ The license texts retain their own terms. Cited works and repositories are refer
 
 ## Preparation
 
-Markus Christian Schwankhardt initiated and coordinated this study. He set the goal of bringing the exponent below one for all set sizes and called for two specific checks. Does the bound imply growth slower than factorial? Can counting insertion orders bias the count of distinct sets?
+Markus Christian Schwankhardt initiated and coordinated this study. He set the goal of bringing the exponent below one for all set sizes and called for two specific checks. Does the bound imply growth slower than factorial? Can counting insertion orders bias the count of distinct sets? He decided to add the lower bound after a separate check.
 
-OpenAI Codex contributed substantially to the mathematical arguments, implementation, internal checks, literature review and writing. Claude (Anthropic) assisted with a separate numerical calculation, the literature review and revisions to Section 1. The weight-0 comparison involved Claude and then OpenAI ChatGPT. Codex ran the certificate checks, prepared Figure 1 and revised the text in response to the rStation AI review of the earlier edition. Neither an independent human assessment nor historical priority is claimed.
+OpenAI Codex contributed substantially to the mathematical arguments, implementation, internal checks, literature review and writing. Within this project it also found a first lower bound of the type in Section 8, with value 0.74655 and another profile. Claude (Anthropic) assisted with a separate numerical calculation, the literature review and revisions to Section 1. Claude computed the profile of Section 8, wrote its checker, drafted that section and added it to version 1.3 to form version 1.4. The weight-0 comparison involved Claude and then OpenAI ChatGPT. Codex ran the certificate checks for version 1.3, prepared Figure 1 and revised the text in response to the rStation AI review of the earlier edition. Claude reran all certificate checks for version 1.4. Neither an independent human assessment nor historical priority is claimed.

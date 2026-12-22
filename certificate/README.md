@@ -1,4 +1,4 @@
-# Certificate for the asymptotic upper bound
+# Certificates for the asymptotic bounds
 
 The [paper](../paper/main.pdf) fixes the normalization. Work from the package root with Python 3.10 or newer. Keep all input files together and leave assertions enabled. Use a standard Python installation. The programs only read files and print their results.
 
@@ -50,3 +50,13 @@ The columns are the zero-based cell index k, the selected profile, the left and 
 For density c in [0,2), put k = floor(384c) and t = 384c − k. With columns left, right and prefix_numerator denoted by a, b and S, the plotted upper bound is (S + 2ta + t²(b − a)) / (768 × 10^12). At c = 2 use the last numerator divided by the same denominator. In particular S = 767722397900146 there, giving the reduced fraction 383861198950073 / 384000000000000. The curve bounds the integral from above. Its rounded image is for illustration.
 
 The new table and the check are derived solely from the public certificate. The original geometry and evolution programs and all ten certificate input files are unchanged from version 1.2.
+
+## Lower bound
+
+Run the checker for Section 8 in the package root.
+
+    python -I -B certificate/lower.py
+
+The program is independent of the others. It reads [density.json](inputs/density.json). Row i of `upper_triangle` lists the coefficients of P_2i(u) P_2j(w) for j = i, ..., 16, to be divided by the denominator. The matrix is symmetric. Both coordinates run from -1 to 1.
+
+The checker converts the profile to powers and proves 0 < rho < 4, the bounds below two for axis and diagonal segments and B < 8/5 by bisection of Bernstein forms. It computes J exactly in two ways and uses a rational lower bound for pi. The certified lower coefficient exceeds 0.74656. The step from these facts to a count needs Theorem 2 and Lemma 3 of arXiv:2612.12629v1 and the proof in Section 8.

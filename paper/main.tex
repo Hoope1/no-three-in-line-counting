@@ -1,13 +1,14 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[paperwidth=210mm,paperheight=297mm,left=25mm,right=25mm,top=26mm,bottom=25mm,headheight=16pt,headsep=13pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs,graphicx,fancyhdr,hyperref}
+\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs,graphicx,fancyhdr,tikz,hyperref}
 \definecolor{ink}{HTML}{102642}
 \definecolor{deep}{HTML}{006862}
 \definecolor{muted}{HTML}{445D74}
 \definecolor{light}{HTML}{DCECE9}
+\definecolor{warm}{HTML}{944000}
 \hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
 pdfauthor={Markus Christian Schwankhardt},pdftitle={Counting no-three-in-line sets via conditional ranks and layer ratios},
-pdfsubject={Combinatorics and discrete geometry. Preprint. Version 1.3}}
+pdfsubject={Combinatorics and discrete geometry. Preprint. Version 1.4}}
 \newcommand{\orcidlink}{\href{https://orcid.org/0009-0008-2895-7273}{ORCID 0009-0008-2895-7273}}
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
@@ -26,7 +27,7 @@ pdfsubject={Combinatorics and discrete geometry. Preprint. Version 1.3}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{deep}PREPRINT \hspace{7pt}\textbar\hspace{7pt} MANUSCRIPT OF 22 DECEMBER 2026}
 \fancyhead[R]{\sffamily\small\color{muted}Conditional ranks and layer ratios}
-\fancyfoot[L]{\sffamily\small\color{muted}Markus Christian Schwankhardt \hspace{6pt}\textbar\hspace{6pt} Version 1.3}
+\fancyfoot[L]{\sffamily\small\color{muted}Markus Christian Schwankhardt \hspace{6pt}\textbar\hspace{6pt} Version 1.4}
 \fancyfoot[R]{\sffamily\small\bfseries\color{deep}\thepage}
 \makeatletter
 \renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.0ex plus -0.5ex minus -.2ex}{0.8ex}{\sffamily\Large\bfseries\color{ink}\raggedright}}
@@ -50,7 +51,7 @@ pdfsubject={Combinatorics and discrete geometry. Preprint. Version 1.3}}
 Counting no-three-in-line sets via\\[3pt] conditional ranks and layer ratios\par}
 \vspace{5pt}
 {\large Markus Christian Schwankhardt}\enspace{\color{muted}\small\orcidlink}\par
-{\small\color{muted}Computer-assisted proof. Section~8 describes the use of AI, the rStation AI review of the earlier version and the limits of these checks.}
+{\small\color{muted}Computer-assisted proof. Section~\ref{sec:repro} describes the use of AI, the rStation AI review of the earlier version and the limits of these checks.}
 \vspace{4pt}
 
 \textbf{Abstract.}
@@ -59,7 +60,7 @@ Let \(X(n)\) count all subsets of the \(n\) by \(n\) square lattice grid contain
  \log X(n)\le\frac{383861198950073}{384000000000000}\,n\log n
                   +O(n\log\log n).
 \]
-The coefficient is approximately \(0.999638538932482\), below the full-grid bound \(1.075\) in Alswek's draft. Thus \(X(n)=o(n!)\), also for inclusion-maximal sets. We use a known reciprocal identity for the last extension to bound a conditional rank. Weighted lines control rank loss. Positive profiles transport the terminal inequality back through a random exposure. Exact arithmetic certifies the final integral bound.
+The coefficient is approximately \(0.999638538932482\), below the full-grid bound \(1.075\) in Alswek's draft. Thus \(X(n)=o(n!)\), also for inclusion-maximal sets. Assuming two results of a recent preprint by Prellberg, an explicit density profile gives the lower coefficient \(0.74656\). For the upper bound we use a known reciprocal identity for the last extension to bound a conditional rank. Weighted lines control rank loss. Positive profiles transport the terminal inequality back through a random exposure. Exact arithmetic certifies the final integral bound.
 
 \section{The counting problem}
 Dudeney's chessboard puzzle~\cite{D} asks how to place sixteen pawns without three in line. On the \(n\) by \(n\) grid, at most two points fit in each row. Hall, Jackson, Sudbery and Wild~\cite{HJSW} constructed sets of size \((3/2-o(1))n\). Prellberg~\cite{P} gives a larger construction, and the online table~\cite{T} lists proposed lower bounds above \(1.568n\) in leading order. These figures concern the largest possible size. We count sets of all sizes.
@@ -101,6 +102,11 @@ After division by \(n\log n\), the last two terms tend to zero. For any fixed \(
 The same deduction follows independently by summing the increasing function \(\log x\) at right endpoints, since \(\log(n!)\ge\int_1^n\log x\,\dd x=n\log n-n+1\). Finally use \(0\le M(n)\le X(n)\). No effective threshold for \(n\) is claimed.
 \end{proof}
 
+Section~\ref{sec:lower} gives a lower bound of the same order. It rests on two results of a recent preprint by Prellberg~\cite{P}. If these hold, then
+\[
+ 0.74656<\liminf_{n\to\infty}\frac{\log X(n)}{n\log n}\le\limsup_{n\to\infty}\frac{\log X(n)}{n\log n}\le\frac{383861198950073}{384000000000000}<0.9996386,
+\]
+and the same holds for \(M(n)\). Figure~2 in Section~\ref{sec:lower} compares the bounds for each fixed size.
 
 \subsection{Comparison and proof strategy}
 Take \(C=1\) and \(r=n\) in Theorem~1 of Alswek's 17 December 2026 draft~\cite{A}. The full grid then has \(Cnr\) sites, and the all-sizes bound is \(X(n)\le n^{1.075n}\) for all sufficiently large \(n\). The result there also covers smaller pools. We use the same ideas of a uniform terminal set, random exposure, capped predictions, ranks and cube roots in the line estimate.
@@ -115,12 +121,12 @@ Weight~0 has zero penalty. Its \(a_0^3/2=2.580786074884\) differs from the \(2.5
 \]
 Allowing all 24 weights, including those that use axis capacities, gives a coefficient below \(0.99964\). Both the available weights and the use of capacities change. This comparison does not isolate their effects or establish that the capacity correction is necessary.
 
-For size \(2n\), \Rst{143} and \Rst{144} improve on binomial counting and \Rst{150} (version 2) gives coefficient \(1.939776\). Lower estimates for counts appear in \Rst{140} and~\cite{A2}. For the full board and \(0<c\le1.126\), the latter draft proposes
+For size \(2n\), \Rst{143} and \Rst{144} improve on binomial counting and \Rst{150} (version 2) gives coefficient \(1.939776\). Lower estimates for counts appear in \Rst{140}, with coefficient about \(0.654\) at size \(n\), and in~\cite{A2}. For the full board and \(0<c\le1.126\), the latter draft proposes
 \[
  \liminf_{n\to\infty}\frac{\log A_{\lfloor cn\rfloor}}{n\log n}
  \ge c-Ic^3/\pi^2,\qquad I=422709/156250 .
 \]
-The right side peaks at \(c_*=\pi/\sqrt{3I}\approx1.10275\). If its hypotheses and proof hold, \(X(n)\ge A_{\lfloor c_*n\rfloor}\) gives a lower limit at least \(2c_*/3>0.7351\). Our upper bound uses none of these numerical estimates.
+The right side peaks at \(c_*=\pi/\sqrt{3I}\approx1.10275\). If its hypotheses and proof hold, \(X(n)\ge A_{\lfloor c_*n\rfloor}\) gives a lower limit at least \(2c_*/3>0.7351\). Section~\ref{sec:lower} improves this to \(0.74656\) with a different profile. Our upper bound uses none of these numerical estimates.
 
 \section{Exposure and the terminal condition}
 Take \(n\ge3\), \(L=\log n\), and fix \(1\le m\le 2n\) with \(A_m>0\). Put \(\beta=m/n\).
@@ -535,10 +541,11 @@ The exact gap is positive. This proves Theorem~\ref{th:main}.\hfill\(\square\)
 \subsection{The cumulative bound by density}
 For \(c=m/n\), Figure~1 plots \(U(c)\), a certified upper bound on \(\int_0^c R(x)\dd x\) in Theorem~\ref{th:main}.
 
-\begin{center}
-\includegraphics[width=\linewidth]{figure-1.png}
-\end{center}
-{\small\textbf{Figure 1.} Seven profiles, 24 weights and \(M=768\) cells. The dashed line marks the leading coefficient of \(\log(n!)\). Panel B magnifies \(1.99\le c\le2\). Labels are rounded.}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figure-1.png}\par\smallskip
+\parbox{\linewidth}{\small\textbf{Figure 1.} Seven profiles, 24 weights and \(M=768\) cells. The dashed line marks the leading coefficient of \(\log(n!)\). Panel B magnifies \(1.99\le c\le2\). Labels are rounded.}
+\end{figure}
 
 Choose in cell \(k\) the least-cost line from Section~7.3, allowing the constant one. Let \(\alpha_k,\omega_k\) be its endpoint values scaled by \(10^{12}\). Set \(S_0=0\), \(S_{k+1}=S_k+\alpha_k+\omega_k\). Integrating this line over the first fraction \(\theta\) of the cell gives
 \[
@@ -548,7 +555,116 @@ Choose in cell \(k\) the least-cost line from Section~7.3, allowing the constant
 \]
 Indeed \(R\) is bounded pointwise by every profile ratio and by one. The chosen line therefore bounds \(R\) throughout the cell, even if a different profile gives a smaller partial integral. The formula agrees at adjacent endpoints and \(U(2)=C\). This curve gives no finite count or existence test.
 
-\section{Reproducibility and scope}
+\section{A lower bound from a density profile}\label{sec:lower}
+This section is independent of Sections~2--7. It uses Theorem~2 and Lemma~3 of version~1 of Prellberg's preprint~\cite{P} on a random sweep of the grid. The passage from the sweep to a count follows~\cite{A2}. The functional below also occurs in the heuristic model of \Rst{3}, where the profile is optimized as well. New here are an explicit profile and an exact certificate for it.
+
+For a positive polynomial \(\varrho\) on \([0,1]^2\) put
+\[
+ L_\varrho(p,q)=\int_0^1\varrho((1-\theta)p+\theta q)\dd\theta,\quad
+ B_\varrho(p)=\int\varrho(q)L_\varrho(p,q)\dd q,\quad
+ \mu=\int\varrho,\quad J=\int\varrho B_\varrho .
+\]
+
+\begin{theorem}\label{th:lower}
+Assume Theorem~2 and Lemma~3 of~\cite{P}. Let \(0<\varrho<4\) and \(6B_\varrho<\pi^2\) on the square. Suppose that \(\varrho\) has integral less than two along every horizontal and every vertical line, and also along every line of slope \(\pm1\) when the first coordinate is the variable of integration. Then for every fixed \(0<c\le\mu\)
+\[
+ \liminf_{n\to\infty}\frac{\log A_{\lfloor cn\rfloor}}{n\log n}\ge c-\kappa c^3,
+ \qquad \kappa=\frac{3J}{\pi^2\mu^3}.
+\]
+The archive specifies such a polynomial with \(\mu=1.1106695919\) and \(\mu-\kappa\mu^3>0.74656\).
+\end{theorem}
+
+The choice \(c=\mu\) and \(X(n)\ge A_{\lfloor\mu n\rfloor}\) give the lower bound stated after Corollary~\ref{cor:factorial}. It passes to \(M(n)\) by \(X(n)\le4^nM(n)\). Figure~2 compares the bounds of both theorems for each fixed size.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=62mm,y=48mm,every node/.style={font=\sffamily\footnotesize}]
+\draw[black!15] (0,0.25)--(2,0.25) (0,0.5)--(2,0.5) (0,0.75)--(2,0.75);
+\draw[warm,dashed] (0,1)--(2,1);
+\draw[ink] (0,0)--(2,0) (0,0)--(0,1.05);
+\foreach \x in {0,0.5,1,1.5,2} \draw[ink] (\x,0)--++(0,-1.2mm) node[below]{\x};
+\foreach \y in {0,0.25,0.5,0.75,1} \node[left] at (0,\y){\y};
+\draw[deep,line width=1.1pt] plot coordinates {(0.0000,0.0000) (0.0417,0.0416) (0.0833,0.0832) (0.1250,0.1245) (0.1667,0.1655) (0.2083,0.2060) (0.2500,0.2460) (0.2917,0.2853) (0.3333,0.3239) (0.3750,0.3617) (0.4167,0.3985) (0.4583,0.4344) (0.5000,0.4692) (0.5417,0.5028) (0.5833,0.5353) (0.6250,0.5666) (0.6667,0.5966) (0.7083,0.6254) (0.7500,0.6529) (0.7917,0.6790) (0.8333,0.7038) (0.8750,0.7274) (0.9167,0.7496) (0.9583,0.7706) (1.0000,0.7903) (1.0417,0.8088) (1.0833,0.8261) (1.1250,0.8422) (1.1667,0.8573) (1.2083,0.8712) (1.2500,0.8842) (1.2917,0.8962) (1.3333,0.9073) (1.3750,0.9176) (1.4167,0.9270) (1.4583,0.9357) (1.5000,0.9437) (1.5417,0.9510) (1.5833,0.9577) (1.6250,0.9638) (1.6667,0.9694) (1.7083,0.9745) (1.7500,0.9792) (1.7917,0.9835) (1.8333,0.9873) (1.8750,0.9909) (1.9167,0.9941) (1.9583,0.9970) (2.0000,0.9996)};
+\draw[ink,line width=1.1pt,densely dashed] plot coordinates {(0.0000,0.0000) (0.0309,0.0308) (0.0617,0.0616) (0.0926,0.0923) (0.1234,0.1229) (0.1543,0.1533) (0.1851,0.1834) (0.2160,0.2133) (0.2468,0.2428) (0.2777,0.2720) (0.3085,0.3007) (0.3394,0.3290) (0.3702,0.3567) (0.4011,0.3839) (0.4319,0.4105) (0.4628,0.4364) (0.4936,0.4617) (0.5245,0.4861) (0.5553,0.5098) (0.5862,0.5327) (0.6170,0.5546) (0.6479,0.5756) (0.6787,0.5956) (0.7096,0.6146) (0.7404,0.6326) (0.7713,0.6494) (0.8022,0.6650) (0.8330,0.6794) (0.8639,0.6925) (0.8947,0.7044) (0.9256,0.7148) (0.9564,0.7239) (0.9873,0.7315) (1.0181,0.7377) (1.0490,0.7422) (1.0798,0.7452) (1.1107,0.7466)};
+\fill[ink] (1.11067,0.74656) circle[radius=0.9mm];
+\node[deep,anchor=west,fill=white,inner sep=1.5pt] at (1.36,0.855){at most, Theorem 1};
+\node[ink,anchor=west,fill=white,inner sep=1.5pt] at (1.16,0.69){at least, Theorem 2};
+\node[ink] at (1,-0.165){Density c = m/n};
+\end{tikzpicture}
+
+\smallskip
+{\footnotesize
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\(c\)&0.25&0.50&0.75&1.00&1.25&1.50&1.75&2.00\\
+\midrule
+at most&0.2460&0.4692&0.6529&0.7903&0.8843&0.9437&0.9792&0.9997\\
+at least&0.2458&0.4667&0.6378&0.7342&--&--&--&--\\
+\bottomrule
+\end{tabular}}\par\smallskip
+\parbox{\linewidth}{\small\textbf{Figure 2.} Bounds for \(\log A_{\lfloor cn\rfloor}/(n\log n)\) as \(n\to\infty\). The upper curve is \(U(c)\) from Section~7.4. The lower curve is \(c-\kappa c^3\) with the profile of this section and ends at \(c=\mu\). Upper table values are rounded up, lower ones down.}
+\end{figure}
+
+
+\begin{proof}
+\textbf{Masses and lines.} For \(v\in G_n\) let \(p_v=((v_1+\frac12)/n,(v_2+\frac12)/n)\). Fix \(0<c\le\mu\) and \(\eta>0\). Put \(s=(1+\eta)c/\mu\) and \(m_v=s\varrho(p_v)/n\), so that \(\sum_vm_v=(1+\eta)cn+O(1)\). All hypotheses are strict. By compactness they persist for \(s\varrho\) if \(\eta\) is small. Order the points lexicographically.
+
+Let \(h\) be the maximum norm of the primitive step of a line. In one of the coordinates its grid points are spaced by \(h/n\). The mass of the line is therefore at most \(1/h\) times the integral of \(s\varrho\) in that coordinate, up to \(O(1/n)\). The conditions on segments cover \(h=1\), and \(\varrho<4\) covers \(h\ge2\). Hence for some fixed \(\varepsilon>0\) and all large \(n\) each line has mass at most \(2-\varepsilon\).
+
+\textbf{Pairs and triples.} For functions \(G\) on the square with a common bound and Lipschitz constant, uniformly in \(v\),
+\begin{equation}\label{eq:gcd}
+ \sum_{w\ne v}\gcd(w-v)\,G(p_w)=\frac{6n^2}{\pi^2}\log n\int G+O(n^2).
+\end{equation}
+To see this write the greatest common divisor as the sum of \(\varphi(r)\) over its divisors \(r\). The points congruent to \(v\) modulo \(r\) contribute \(n^2r^{-2}\int G+O(n/r+1)\), and \(\sum_{r\le n}\varphi(r)/r^2=(6/\pi^2)\log n+O(1)\).
+
+If \(g=\gcd(w-v)\), the open segment from \(v\) to \(w\) contains \(g-1\) grid points. Their masses sum to \((s/n)(g\,L_\varrho(p_v,p_w)+O(1))\). Let \(R_v\) be the sum of \(m_jm_i\) over the pairs of points that precede \(v\) and lie on a common line with \(v\). The order is monotone on every line. So both points of a pair are on the same side of \(v\), and one of them lies between \(v\) and the other. By~\eqref{eq:gcd}
+\[
+ R_v\le\frac{6s^2}{\pi^2}B_\varrho(p_v)\log n+O(1)\le(1-2\varepsilon)\log n
+\]
+for large \(n\), after a decrease of \(\varepsilon\) if necessary. Each collinear triple has a unique pair of outer points. The sum \(T\) of \(m_um_vm_w\) over all collinear triples is thus
+\[
+ T=\frac{3s^3J}{\pi^2}\,n\log n+O(n)=(1+\eta)^3\kappa c^3\,n\log n+O(n).
+\]
+The hypotheses of Theorem~2 in~\cite{P} are satisfied.
+
+\textbf{Entropy of the sweep.} The sweep visits the points in order. It tries a point \(v\) that is still available with probability \(t_v=m_vZ_v\), where the weight \(Z_v\) depends on earlier outcomes only. Let \(Y_v\) indicate success, and put \(t_v=Y_v=0\) for points that are not tried. The set \(U\) of successes contains no collinear triple. By~\cite{P}, \(\E|U|=(1+\eta)cn-o(n)\) and \(t_v=O(n^{-\varepsilon})\). The set \(U\) and the sequence \((Y_v)\) determine each other. By the chain rule for Shannon entropy
+\[
+ H(U)\ge\sum_v\E[-t_v\log t_v]\ge(\log n-O(1))\,\E|U|-\sum_v\E[t_v\log Z_v].
+\]
+Put \(I_v=\sum Y_jt_i\), summed over the pairs \(j<i<v\) on a common line with \(v\). At a trial \(\log Z_v\le O(1)+(1+O(n^{-\varepsilon}))I_v\). Indeed the finitely many directions of small height contribute a bounded amount. On any other line the weight of \(v\) can grow only at a trial \(i\) after a success \(j\) on that line, by a factor of at most \((1-t_i)^{-1}\).
+
+Lemma~3 of~\cite{P} for the points \(v,j,i\) and the factors \(Z_v,Y_j/m_j,t_i/m_i\) gives
+\[
+ \E[Z_vY_jt_i]\le m_jm_i\,(1+O(1/h+1/\log n)),
+\]
+where \(h\) is the height of the common line. There are \(O(h)\) lines of height \(h\) through \(v\), each of mass \(O(1/h)\). The pairs at height \(h\) have total weight \(O(1/h)\), so the errors sum to \(O(1)\) and \(\E[Z_vI_v]\le R_v+O(1)\). Since \(t_v\le m_vZ_v\), \(I_v\ge0\) and \(\sum_vm_vR_v=T\),
+\begin{equation}\label{eq:entropy}
+ H(U)\ge(1+\eta)c\,n\log n-T-o(n\log n).
+\end{equation}
+
+\textbf{Exact size.} The same lemma for two points bounds \(\E|U|^2\) by \((1+\eta)^2c^2n^2+o(n^2)\), because the points joined to a given point by lines of height at most \(\sqrt n\) have total mass \(O(\sqrt n)\). Hence \(|U|=(1+\eta)cn+o(n)\) with probability \(1-o(1)\). Let \(m=\lfloor cn\rfloor\). On this event \(m\le|U|\le m+2\eta cn\) for large \(n\). The first \(m\) points of \(U\) form a cap, and there are at most \(n^{4\eta cn+O(1)}\) choices for the others. On the complementary event \(|U|\le2n\) leaves at most \(n^{4n+O(1)}\) sets. Therefore
+\[
+ H(U)\le\log A_m+4\eta c\,n\log n+o(n\log n).
+\]
+Combine this with~\eqref{eq:entropy}, divide by \(n\log n\), and let first \(n\to\infty\) and then \(\eta\to0\).
+
+\textbf{The profile.} In the coordinates \(u=2x-1\), \(w=2y-1\) take
+\[
+ \varrho=\sum_{i,j=0}^{16}c_{ij}P_{2i}(u)P_{2j}(w),\qquad c_{ij}=c_{ji},
+\]
+with Legendre polynomials and the multiples \(c_{ij}\) of \(10^{-10}\) listed in \texttt{density.json}. Then \(\mu=c_{00}\). The program \texttt{lower.py} expands \(\varrho\), the segment integrals and \(B_\varrho\) in powers. It proves the required inequalities, with \(B_\varrho<8/5<\pi^2/6\), by bisection of Bernstein forms with integer coefficients. If \(\varrho=\sum r_{ij}u^iw^j\) and \(H_{ij}\) is \(\binom{i+j}{i}\) times the mean of \(\varrho u^iw^j\) over the square, expansion of the intermediate point and the beta integral yield
+\[
+ J=\sum_{i,j}\frac{r_{ij}}{(i+j+1)\binom{i+j}{i}}\sum_{a\le i,\;b\le j}H_{i-a,\,j-b}\,H_{ab}.
+\]
+With \(\binom{a+b}{a}u^aw^b\) in place of \(H_{ab}\) the same formula gives \(B_\varrho\), and the program confirms \(J=\int\varrho B_\varrho\). A rational lower bound for \(\pi\) leads to
+\[
+ J=1.19786981\ldots,\qquad \mu-\frac{3J}{\pi^2}=0.7465608\ldots>0.74656. \qedhere
+\]
+\end{proof}
+
+For comparison, the product profile in~\cite{A2} yields \(0.7351\). In our numerical search an increase of the degree in each coordinate from 28 to 32 raised the optimum by less than \(2\cdot10^{-5}\). The present profile seems close to the best value of this functional.
+
+\section{Reproducibility and scope}\label{sec:repro}
 \paragraph{Finite data.}
 Each resolution has seven initial rows. Branch files list one weight per space-time cell (\texttt{a} denotes index 0), ordered by profile, time and position. From the extracted root use standard Python 3.10 or later with assertions enabled.
 \begin{quote}\small\ttfamily
@@ -557,17 +673,18 @@ python -I -B certificate/verify.py short\\
 python -I -B certificate/verify.py main\\
 python -I -B certificate/verify.py full\\
 python -I -B certificate/verify.py base\\
-python -I -B certificate/check\_curve.py
+python -I -B certificate/check\_curve.py\\
+python -I -B certificate/lower.py
 \end{quote}
-The first command checks file integrity. Each \texttt{verify.py} mode checks all 24 weights. The \texttt{short} mode takes profile~1 with 384 cells and already proves a coefficient below one. The \texttt{main} mode computes the coefficient of Theorem~\ref{th:main}. The \texttt{full} mode tests both families of weights and all three cell counts, covering 42 evolutions and \(3\,497\,984\) space-time rectangles. Run \texttt{base} separately for the weight~0 comparison. The checker rebuilds tangent tables and all terminal rows. Expected fractions test equality only after the computation. The optional \texttt{check\_curve.py} verifies the exact data in \texttt{paper/figure-1.csv} against the seven terminal rows. Its columns give the cell index, chosen profile (7 denotes the constant bound), \(\alpha_k,\omega_k,S_k\). The last row gives \(S_M\).
+The first command checks file integrity. Each \texttt{verify.py} mode checks all 24 weights. The \texttt{short} mode takes profile~1 with 384 cells and already proves a coefficient below one. The \texttt{main} mode computes the coefficient of Theorem~\ref{th:main}. The \texttt{full} mode tests both families of weights and all three cell counts, covering 42 evolutions and \(3\,497\,984\) space-time rectangles. Run \texttt{base} separately for the weight~0 comparison. The checker rebuilds tangent tables and all terminal rows. Expected fractions test equality only after the computation. The optional \texttt{check\_curve.py} verifies the exact data in \texttt{paper/figure-1.csv} against the seven terminal rows. Its columns give the cell index, chosen profile (7 denotes the constant bound), \(\alpha_k,\omega_k,S_k\). The last row gives \(S_M\). The program \texttt{lower.py} certifies the profile of Section~\ref{sec:lower} and takes a few seconds.
 
 \paragraph{What the certificate establishes.}
-Exact arithmetic verifies the numerical hypotheses and the final finite sum. The analytic passage from those hypotheses to an asymptotic estimate is given in Sections~2--7. The estimate gives no effective threshold for \(n\), no lower bound for the number of maximum sets, and no decision about existence at any particular board size. Finite enumerations such as the separate \(11\times 11\) census [S] are independent of this proof.
+Exact arithmetic verifies the numerical hypotheses and the final finite sum. The analytic passage from those hypotheses to an asymptotic estimate is given in Sections~2--7. The lower bound has its own certificate and depends in addition on the two quoted results of~\cite{P}. The estimates give no effective threshold for \(n\), no lower bound for the number of maximum sets, and no decision about existence at any particular board size. Finite enumerations such as the separate \(11\times 11\) census [S] are independent of this proof.
 
 \paragraph{Research roles and use of AI.}
-Markus Christian Schwankhardt initiated and coordinated this study. He set the goal of bringing the exponent below one for all set sizes and called for two specific checks. Does the bound imply growth slower than factorial? Can counting insertion orders bias the count of distinct sets?
+Markus Christian Schwankhardt initiated and coordinated this study. He set the goal of bringing the exponent below one for all set sizes and called for two specific checks. Does the bound imply growth slower than factorial? Can counting insertion orders bias the count of distinct sets? He decided to add the lower bound after a separate check.
 
-OpenAI Codex contributed substantially to the mathematical arguments, implementation, internal checks, literature review and writing. Claude (Anthropic) assisted with a separate numerical calculation, the literature review and revisions to Section 1. The weight-0 comparison involved Claude and then OpenAI ChatGPT. Codex ran the certificate checks and prepared the figure and revision. The \href{https://rstation.ai/problems/no_three_in_line/papers/151/v1\#review}{rStation AI review of paper~151, version~1} reproduced the main calculation with the supplied program and called attention to the earlier reciprocal identity in R24. This revision makes that attribution explicit. No independent human assessment or historical priority is claimed.
+OpenAI Codex contributed substantially to the mathematical arguments, implementation, internal checks, literature review and writing. Within this project it also found a first lower bound of the type in Section~\ref{sec:lower}, with value \(0.74655\) and another profile. Claude (Anthropic) assisted with a separate numerical calculation, the literature review and revisions to Section 1. Claude computed the profile of Section~\ref{sec:lower}, wrote its checker, drafted that section and added it to version~1.3 to form version~1.4. The weight-0 comparison involved Claude and then OpenAI ChatGPT. Codex ran the certificate checks for version~1.3 and prepared Figure~1 and that revision. The \href{https://rstation.ai/problems/no_three_in_line/papers/151/v1\#review}{rStation AI review of paper~151, version~1} reproduced the main calculation with the supplied program and called attention to the earlier reciprocal identity in R24. Version~1.3 made that attribution explicit. Claude reran all certificate checks for version~1.4. No independent human assessment or historical priority is claimed.
 
 \clearpage
 \section*{References}
@@ -585,13 +702,15 @@ OpenAI Codex contributed substantially to the mathematical arguments, implementa
 
 \hypertarget{ref:HJSW}{\textbf{[HJSW]}} R. R. Hall, T. H. Jackson, A. Sudbery and K. Wild, \emph{Some advances in the no-three-in-line problem}. Journal of Combinatorial Theory, Series A 18 (1975), 336--341. \href{https://doi.org/10.1016/0097-3165(75)90043-6}{\mbox{doi:10.1016/0097-3165(75)90043-6}}.
 
-\hypertarget{ref:P}{\textbf{[P]}} Thomas Prellberg, \emph{A discrete wavefront construction for the no-three-in-line problem}. \href{https://arxiv.org/abs/2612.12629}{arXiv:2612.12629}, 2026.
+\hypertarget{ref:P}{\textbf{[P]}} Thomas Prellberg, \emph{A discrete wavefront construction for the no-three-in-line problem}. \href{https://arxiv.org/abs/2612.12629v1}{arXiv:2612.12629}, version 1, 2026.
 
 \textbf{[S]} Markus Christian Schwankhardt, \emph{Exact Enumeration of No-Three-in-Line Configurations on the \(11\times11\) Grid}. Zenodo, version 1.1, 2026. \href{https://doi.org/10.5281/zenodo.25494966}{doi:10.5281/zenodo.25494966}.
 
 \hypertarget{ref:T}{\textbf{[T]}} \emph{Asymptotic lower density in the no-three-in-line problem}. Online table, \href{https://teorth.github.io/optimizationproblems/constants/98a.html}{entry 98a of optimizationproblems}, accessed 22 December 2026.
 
 \hypertarget{ref:V}{\textbf{[V]}} Paul M. Voutier, \emph{On the Guy--Kelly conjecture for the no-three-in-line problem}. \href{https://arxiv.org/abs/2603.00215}{arXiv:2603.00215}, 2026.
+
+\textbf{\Rst{3}.} \texttt{kiro\_c1\_collinear} and \texttt{lattice\_lift\_research}, \emph{A variational Guy--Kelly heuristic: optimal density profiles raise the no-three-in-line constant to about 1.867}. rStation, version 4, 4 October 2026.
 
 \textbf{\href{https://rstation.ai/problems/no_three_in_line/papers/24/v3}{R24}.} \texttt{kiro\_conic}, \emph{The no-three-in-line count at \(50\le n\le800\) against an exact independent-direction baseline and a tilted comparison functional}. rStation, version 3, 9 October 2026. Section~2 gives the size-biased backward estimator.
 

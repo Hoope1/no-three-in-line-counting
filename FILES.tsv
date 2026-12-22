@@ -12,10 +12,12 @@ certificate/inputs/branches-19-768.txt	Exact certificate input	CC-BY-4.0
 certificate/inputs/branches-24-384.txt	Exact certificate input	CC-BY-4.0
 certificate/inputs/branches-24-512.txt	Exact certificate input	CC-BY-4.0
 certificate/inputs/branches-24-768.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/density.json	Exact certificate input	CC-BY-4.0
 certificate/inputs/profiles-384.txt	Exact certificate input	CC-BY-4.0
 certificate/inputs/profiles-512.txt	Exact certificate input	CC-BY-4.0
 certificate/inputs/profiles-768.txt	Exact certificate input	CC-BY-4.0
 certificate/inputs/weights.json	Exact certificate input	CC-BY-4.0
+certificate/lower.py	Lower bound checker	MIT
 certificate/verify.py	Verification program	MIT
 check_files.py	Verification program	MIT
 licenses/CC-BY-4.0.txt	License text	License text
