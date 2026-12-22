@@ -36,3 +36,17 @@ The default full run excludes base. Run base separately for the comparison in Se
 In the last row the gap below one is exactly 138801049927 / 384000000000000. All 23,296 terminal entries of the 42 evolutions were compared with an earlier implementation during preparation. That comparison was an internal check on the numerical certificate. The exchangeability, uniform estimates, transport and limiting arguments require mathematical review of the paper.
 
 The text and input data are licensed under CC BY 4.0. The Python verification programs are licensed under MIT. See [the scope of each license](../LICENSE.md).
+
+## Figure 1
+
+Use the following optional check in the package root.
+
+    python -I -B certificate/check_curve.py
+
+It recomputes the seven terminal rows for 24 weights and 768 cells and compares all 768 winning cells with [the exact table](../paper/figure-1.csv). It checks the table underlying the [figure](../paper/figure-1.png). Run the main verifier separately to check the geometric hypotheses. No graphics package is required for either check.
+
+The columns are the zero-based cell index k, the selected profile, the left and right endpoint integers and the cumulative numerator at the left endpoint. Profile 7 denotes the constant upper bound one. Among equal costs, choose the constant bound first, then the smaller profile index. The endpoint scale is 10^12. The last row gives only the final index and the total numerator.
+
+For density c in [0,2), put k = floor(384c) and t = 384c − k. With columns left, right and prefix_numerator denoted by a, b and S, the plotted upper bound is (S + 2ta + t²(b − a)) / (768 × 10^12). At c = 2 use the last numerator divided by the same denominator. In particular S = 767722397900146 there, giving the reduced fraction 383861198950073 / 384000000000000. The curve bounds the integral from above. Its rounded image is for illustration.
+
+The new table and the check are derived solely from the public certificate. The original geometry and evolution programs and all ten certificate input files are unchanged from version 1.2.

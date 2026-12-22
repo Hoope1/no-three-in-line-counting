@@ -4,6 +4,7 @@ LICENSE.md	Documentation	CC-BY-4.0
 README.md	Documentation	CC-BY-4.0
 SHA256SUMS	Integrity manifest	CC-BY-4.0
 certificate/README.md	Documentation	CC-BY-4.0
+certificate/check_curve.py	Figure data checker	MIT
 certificate/geometry.py	Verification program	MIT
 certificate/inputs/branches-19-384.txt	Exact certificate input	CC-BY-4.0
 certificate/inputs/branches-19-512.txt	Exact certificate input	CC-BY-4.0
@@ -20,5 +21,7 @@ check_files.py	Verification program	MIT
 licenses/CC-BY-4.0.txt	License text	License text
 licenses/MIT.txt	License text	License text
 metadata.json	Record metadata	CC-BY-4.0
+paper/figure-1.csv	Exact data for Figure 1	CC-BY-4.0
+paper/figure-1.png	Figure 1	CC-BY-4.0
 paper/main.pdf	Preprint	CC-BY-4.0
 paper/main.tex	Preprint source	CC-BY-4.0

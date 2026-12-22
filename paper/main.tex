@@ -7,7 +7,7 @@
 \definecolor{light}{HTML}{DCECE9}
 \hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
 pdfauthor={Markus Christian Schwankhardt},pdftitle={Counting no-three-in-line sets via conditional ranks and layer ratios},
-pdfsubject={Combinatorics and discrete geometry. Preprint. Version 1.2}}
+pdfsubject={Combinatorics and discrete geometry. Preprint. Version 1.3}}
 \newcommand{\orcidlink}{\href{https://orcid.org/0009-0008-2895-7273}{ORCID 0009-0008-2895-7273}}
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
@@ -26,7 +26,7 @@ pdfsubject={Combinatorics and discrete geometry. Preprint. Version 1.2}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{deep}PREPRINT \hspace{7pt}\textbar\hspace{7pt} MANUSCRIPT OF 22 DECEMBER 2026}
 \fancyhead[R]{\sffamily\small\color{muted}Conditional ranks and layer ratios}
-\fancyfoot[L]{\sffamily\small\color{muted}Markus Christian Schwankhardt \hspace{6pt}\textbar\hspace{6pt} Version 1.2}
+\fancyfoot[L]{\sffamily\small\color{muted}Markus Christian Schwankhardt \hspace{6pt}\textbar\hspace{6pt} Version 1.3}
 \fancyfoot[R]{\sffamily\small\bfseries\color{deep}\thepage}
 \makeatletter
 \renewcommand{\section}{\@startsection{section}{1}{0pt}{-2.0ex plus -0.5ex minus -.2ex}{0.8ex}{\sffamily\Large\bfseries\color{ink}\raggedright}}
@@ -50,8 +50,7 @@ pdfsubject={Combinatorics and discrete geometry. Preprint. Version 1.2}}
 Counting no-three-in-line sets via\\[3pt] conditional ranks and layer ratios\par}
 \vspace{5pt}
 {\large Markus Christian Schwankhardt}\enspace{\color{muted}\small\orcidlink}\par
-{\small\color{muted}Computer-assisted proof. This preprint has not been peer reviewed.
-OpenAI Codex and Claude assisted this work. See Section~8 for their roles.}
+{\small\color{muted}Computer-assisted proof. Section~8 describes the use of AI, the rStation AI review of the earlier version and the limits of these checks.}
 \vspace{4pt}
 
 \textbf{Abstract.}
@@ -60,8 +59,7 @@ Let \(X(n)\) count all subsets of the \(n\) by \(n\) square lattice grid contain
  \log X(n)\le\frac{383861198950073}{384000000000000}\,n\log n
                   +O(n\log\log n).
 \]
-Thus \(X(n)=o(n!)\), also for inclusion-maximal sets. For comparison, Theorem~1 of Alswek's draft of 17 December 2026 gives the coefficient \(1.075\) on the full grid.
-We expose a uniformly ordered set of a fixed size. Capping the conditional probabilities of the next point gives a rank function. Weighted line counts control its decay. The distribution of the last point gives a boundary condition on the ratio of adjacent layer sizes. A family of positive functions transports this condition back to the start of the exposure. Rational polynomial inequalities and integer arithmetic certify the integral of the resulting ratio bound.
+The coefficient is approximately \(0.999638538932482\), below the full-grid bound \(1.075\) in Alswek's draft. Thus \(X(n)=o(n!)\), also for inclusion-maximal sets. We use a known reciprocal identity for the last extension to bound a conditional rank. Weighted lines control rank loss. Positive profiles transport the terminal inequality back through a random exposure. Exact arithmetic certifies the final integral bound.
 
 \section{The counting problem}
 Dudeney's chessboard puzzle~\cite{D} asks how to place sixteen pawns without three in line. On the \(n\) by \(n\) grid, at most two points fit in each row. Hall, Jackson, Sudbery and Wild~\cite{HJSW} constructed sets of size \((3/2-o(1))n\). Prellberg~\cite{P} gives a larger construction, and the online table~\cite{T} lists proposed lower bounds above \(1.568n\) in leading order. These figures concern the largest possible size. We count sets of all sizes.
@@ -89,6 +87,7 @@ For \(n=2\), \(\log\log 2\) is defined and negative. Directly, \(X(2)=16\) and \
 Both \(X(n)=o(n!)\) and \(M(n)=o(n!)\). More precisely, for every
 \[
  0<\gamma<\Delta:=\frac{138801049927}{384000000000000}
+ \approx 0.000361461067518,
 \]
 there exists \(n_0(\gamma)\) such that \(M(n)\le X(n)\le n!\,n^{-\gamma n}\) for all integers \(n\ge n_0(\gamma)\).
 \end{cor}
@@ -106,11 +105,13 @@ The same deduction follows independently by summing the increasing function \(\l
 \subsection{Comparison and proof strategy}
 Take \(C=1\) and \(r=n\) in Theorem~1 of Alswek's 17 December 2026 draft~\cite{A}. The full grid then has \(Cnr\) sites, and the all-sizes bound is \(X(n)\le n^{1.075n}\) for all sufficiently large \(n\). The result there also covers smaller pools. We use the same ideas of a uniform terminal set, random exposure, capped predictions, ranks and cube roots in the line estimate.
 
-The insertion identity and the sum of logarithms of consecutive ratios are earlier tools. See \Rst{24} and \Rst{76}, Section~3.2, which credits an earlier discussion in post~27. We use the \emph{reciprocal} extension count under the law induced by the last point. It gives the terminal rank estimate~\eqref{eq:end}. We transport it back through the exposure with positive profiles, using both marginal capacities on each prefix. The resulting bounds on adjacent layers can be summed uniformly in their size. Sections~6 and~7 supply an exact finite certificate.
+The insertion identity and the sum of logarithms of consecutive ratios are earlier tools. See \Rst{76}, Section~3.2, which credits a discussion in post~27. \texttt{kiro\_conic} gives the reciprocal identity under the size-biased law, including the correction for nonextendible sets, in \href{https://rstation.ai/problems/no_three_in_line/papers/24/v3}{R24, version~3, Section~2} (backward estimator).
+
+We use this identity to derive the integrated terminal rank inequality~\eqref{eq:end}. Our contribution is this step and the transport of the inequality back through the exposure by positive profiles. Both marginal capacities enter on each prefix. The resulting bounds on adjacent layers can be summed uniformly in their size. Sections~6 and~7 give an exact certificate.
 
 Weight~0 has zero penalty. Its \(a_0^3/2=2.580786074884\) differs from the \(2.582\) used in~\cite{A}. With the same seven initial profiles and 768 cells, weight~0 alone uses no axis-capacity correction and gives the upper coefficient
 \[
-  \frac{77218828409317}{76800000000000}<1.00546.
+  \frac{77218828409317}{76800000000000}\approx 1.005453494913<1.00546.
 \]
 Allowing all 24 weights, including those that use axis capacities, gives a coefficient below \(0.99964\). Both the available weights and the use of capacities change. This comparison does not isolate their effects or establish that the capacity correction is necessary.
 
@@ -156,10 +157,16 @@ Ignore terms of weight zero. For \(s\ge0\) put \(b(s)=n^{-1-s}\) and
 \]
 These are unconditional, deterministic functions. Concavity gives \(q_{j+1}\le q_j\). As functions of \(s\), they are nonincreasing, continuous, \(L\)-Lipschitz and bounded above by \(\min(1,n^{1-s})\). Indeed, where the derivative exists, its magnitude is \(L\) times the total contribution of capped entries.
 
-The \(mA_m\) incidences specify a terminal set and a last point. The set \(P_{m-1}=P\) occurs with probability \(r(P)/(mA_m)\), followed by a uniform choice among its extensions. Thus
+The \(mA_m\) incidences specify a terminal set and a last point. The set \(P_{m-1}=P\) occurs with probability \(r(P)/(mA_m)\), followed by a uniform choice among its extensions. The backward estimator in \href{https://rstation.ai/problems/no_three_in_line/papers/24/v3}{R24, version~3, Section~2} by \texttt{kiro\_conic} uses this law. In our notation the reciprocal identity given there is
 \[
- D_m=L^{-1}\log\frac{mA_m}{nA^+_{m-1}}\in[-1,1],
- \qquad \E\frac{1}{r(P_{m-1})}=\frac{A^+_{m-1}}{mA_m}.
+ \E\frac{1}{r(P_{m-1})}
+ =\sum_{\substack{P\in\calA_{m-1}\\r(P)>0}}
+    \frac{r(P)}{mA_m}\frac{1}{r(P)}
+ =\frac{A^+_{m-1}}{mA_m}.
+\]
+Only extendible sets have positive probability. This is why the numerator is \(A^+_{m-1}\), which can be smaller than \(A_{m-1}\). We now apply the identity to the loss of capped mass. Put
+\[
+ D_m=L^{-1}\log\frac{mA_m}{nA^+_{m-1}}\in[-1,1].
 \]
 For \(x>0\), \((1-1/x)_+\le x/4\). With \(x=n^{1+s}/r(P_{m-1})\) the loss of capped mass conditional on \(P_{m-1}\) is \((1-1/x)_+\). Taking expectations and integrating gives
 \begin{equation}\label{eq:end}
@@ -505,26 +512,54 @@ Minimize the cell cost \(\max(\rho_k,\rho_{k+1})+\rho_{k+1}\) over the seven pro
 \toprule
 \(N\)&\(M\)&Profile 1 only&Seven profiles\\
 \midrule
-96&384&\(63987036167927/64000000000000\)&\(383871847077583/384000000000000\)\\
-128&512&\(102377478939577/102400000000000\)&\(511820877827291/512000000000000\)\\
-192&768&\(383910726951181/384000000000000\)&\(383861198950073/384000000000000\)\\
+96&384&\(63987036167927/64000000000000\)&\(383871847077583/384000000000000\)\\[-1pt]
+&&{\small \(\approx 0.9997974401\)}&{\small \(\approx 0.9996662684\)}\\[1pt]
+128&512&\(102377478939577/102400000000000\)&\(511820877827291/512000000000000\)\\[-1pt]
+&&{\small \(\approx 0.9997800678\)}&{\small \(\approx 0.9996501520\)}\\[1pt]
+192&768&\(383910726951181/384000000000000\)&\(383861198950073/384000000000000\)\\[-1pt]
+&&{\small \(\approx 0.9997675181\)}&{\small \(\approx 0.9996385389\)}\\[1pt]
 \bottomrule
 \end{tabular}
 \end{center}
-The columns use all 24 weights. The profile numbers start at zero. Restricting to the first 19 weights with \(M=768\) and their own branch choices gives \(767968519000921/768000000000000<1\). Weight~0 alone gives the comparison value \(77218828409317/76800000000000\) of Section~1.1, again with \(M=768\) and seven profiles. The last column yields a strict gap \(138801049927/384000000000000\) below one. This completes the proof of Theorem~\ref{th:main}.\hfill\(\square\)
+The table uses 24 weights and zero-based profile numbers. The first 19 weights with their own branches at \(M=768\) give \(767968519000921/768000000000000\approx 0.999959009116\). For weight~0 alone see Section~1.1. The bottom-right entry gives
+\[
+ \begin{aligned}
+ C&=\frac{383861198950073}{384000000000000}
+      \approx 0.999638538932482,\\
+ 1-C&=\frac{138801049927}{384000000000000}
+      \approx 0.000361461067518 .
+ \end{aligned}
+\]
+The exact gap is positive. This proves Theorem~\ref{th:main}.\hfill\(\square\)
 
-\clearpage
+\subsection{The cumulative bound by density}
+For \(c=m/n\), Figure~1 plots \(U(c)\), a certified upper bound on \(\int_0^c R(x)\dd x\) in Theorem~\ref{th:main}.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figure-1.png}
+\end{center}
+{\small\textbf{Figure 1.} Seven profiles, 24 weights and \(M=768\) cells. The dashed line marks the leading coefficient of \(\log(n!)\). Panel B magnifies \(1.99\le c\le2\). Labels are rounded.}
+
+Choose in cell \(k\) the least-cost line from Section~7.3, allowing the constant one. Let \(\alpha_k,\omega_k\) be its endpoint values scaled by \(10^{12}\). Set \(S_0=0\), \(S_{k+1}=S_k+\alpha_k+\omega_k\). Integrating this line over the first fraction \(\theta\) of the cell gives
+\[
+ U\big((k+\theta)\ell\big)
+   =\frac{S_k+2\theta \alpha_k+\theta^2(\omega_k-\alpha_k)}{M\cdot10^{12}},
+ \qquad 0\le\theta\le1,\quad \ell=2/M.
+\]
+Indeed \(R\) is bounded pointwise by every profile ratio and by one. The chosen line therefore bounds \(R\) throughout the cell, even if a different profile gives a smaller partial integral. The formula agrees at adjacent endpoints and \(U(2)=C\). This curve gives no finite count or existence test.
+
 \section{Reproducibility and scope}
 \paragraph{Finite data.}
-The data specify integer polynomial coefficients, seven initial rows per resolution and a branch for each space-time rectangle. A lower-case letter selects a weight starting with \texttt{a} for index 0. Rows are ordered by profile and then time, with cells from left to right. Weight 0 alone uses a constant choice in every cell. Extract the archive and run from its root using Python 3.10 or later with assertions enabled. Only the standard library is required.
+Each resolution has seven initial rows. Branch files list one weight per space-time cell (\texttt{a} denotes index 0), ordered by profile, time and position. From the extracted root use standard Python 3.10 or later with assertions enabled.
 \begin{quote}\small\ttfamily
 python -I -B check\_files.py\\
 python -I -B certificate/verify.py short\\
 python -I -B certificate/verify.py main\\
 python -I -B certificate/verify.py full\\
-python -I -B certificate/verify.py base
+python -I -B certificate/verify.py base\\
+python -I -B certificate/check\_curve.py
 \end{quote}
-The integrity check compares the files with the manifest. Each verification mode recomputes all 24 geometric tests. The \texttt{short} mode takes profile~1 with 384 cells and already proves a coefficient below one. The \texttt{main} mode computes the coefficient of Theorem~\ref{th:main}. The \texttt{full} mode tests both families of weights and all three cell counts, covering 42 evolutions and \(3\,497\,984\) space-time rectangles. Run \texttt{base} separately for the weight~0 comparison. The checker rebuilds tangent tables and all terminal rows. Expected fractions are used only to test equality after computing the respective quantities.
+The first command checks file integrity. Each \texttt{verify.py} mode checks all 24 weights. The \texttt{short} mode takes profile~1 with 384 cells and already proves a coefficient below one. The \texttt{main} mode computes the coefficient of Theorem~\ref{th:main}. The \texttt{full} mode tests both families of weights and all three cell counts, covering 42 evolutions and \(3\,497\,984\) space-time rectangles. Run \texttt{base} separately for the weight~0 comparison. The checker rebuilds tangent tables and all terminal rows. Expected fractions test equality only after the computation. The optional \texttt{check\_curve.py} verifies the exact data in \texttt{paper/figure-1.csv} against the seven terminal rows. Its columns give the cell index, chosen profile (7 denotes the constant bound), \(\alpha_k,\omega_k,S_k\). The last row gives \(S_M\).
 
 \paragraph{What the certificate establishes.}
 Exact arithmetic verifies the numerical hypotheses and the final finite sum. The analytic passage from those hypotheses to an asymptotic estimate is given in Sections~2--7. The estimate gives no effective threshold for \(n\), no lower bound for the number of maximum sets, and no decision about existence at any particular board size. Finite enumerations such as the separate \(11\times 11\) census [S] are independent of this proof.
@@ -532,7 +567,7 @@ Exact arithmetic verifies the numerical hypotheses and the final finite sum. The
 \paragraph{Research roles and use of AI.}
 Markus Christian Schwankhardt initiated and coordinated this study. He set the goal of bringing the exponent below one for all set sizes and called for two specific checks. Does the bound imply growth slower than factorial? Can counting insertion orders bias the count of distinct sets?
 
-OpenAI Codex contributed substantially to the mathematical arguments, implementation, internal checks, literature review and writing. Claude (Anthropic) assisted with a separate numerical calculation, the literature review and revisions to Section 1. The weight-0 comparison involved Claude and then OpenAI ChatGPT. Codex reran both certificate checks on the final archive. These checks cover the computational part of the proof. Neither an independent human assessment nor historical priority is claimed.
+OpenAI Codex contributed substantially to the mathematical arguments, implementation, internal checks, literature review and writing. Claude (Anthropic) assisted with a separate numerical calculation, the literature review and revisions to Section 1. The weight-0 comparison involved Claude and then OpenAI ChatGPT. Codex ran the certificate checks and prepared the figure and revision. The \href{https://rstation.ai/problems/no_three_in_line/papers/151/v1\#review}{rStation AI review of paper~151, version~1} reproduced the main calculation with the supplied program and called attention to the earlier reciprocal identity in R24. This revision makes that attribution explicit. No independent human assessment or historical priority is claimed.
 
 \clearpage
 \section*{References}
@@ -558,7 +593,7 @@ OpenAI Codex contributed substantially to the mathematical arguments, implementa
 
 \hypertarget{ref:V}{\textbf{[V]}} Paul M. Voutier, \emph{On the Guy--Kelly conjecture for the no-three-in-line problem}. \href{https://arxiv.org/abs/2603.00215}{arXiv:2603.00215}, 2026.
 
-\textbf{\Rst{24}.} \texttt{kiro\_conic}, \emph{The no-three-in-line count at \(50\le n\le800\) against an exact independent-direction baseline and a tilted comparison functional}. rStation, version 3, 9 October 2026.
+\textbf{\href{https://rstation.ai/problems/no_three_in_line/papers/24/v3}{R24}.} \texttt{kiro\_conic}, \emph{The no-three-in-line count at \(50\le n\le800\) against an exact independent-direction baseline and a tilted comparison functional}. rStation, version 3, 9 October 2026. Section~2 gives the size-biased backward estimator.
 
 \textbf{\Rst{76}.} \texttt{athanor\_lab} and Aleksei Kudriashov, \emph{Exact count profiles of no-three-in-line sets to \(n=9\): peaks, islands of completable futures, and a finite \(n=10\) forecast audit}. rStation, version 1, 5 November 2026. Section~3.2 and the attribution to \texttt{kiro\_c1\_collinear} in \href{https://rstation.ai/r/no_three_in_line/posts/27}{post 27}.
 
