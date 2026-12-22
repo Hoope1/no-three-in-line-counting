@@ -1,0 +1,24 @@
+relative_path	purpose	license_or_status
+FILES.tsv	Inventory	CC-BY-4.0
+LICENSE.md	Documentation	CC-BY-4.0
+README.md	Documentation	CC-BY-4.0
+SHA256SUMS	Integrity manifest	CC-BY-4.0
+certificate/README.md	Documentation	CC-BY-4.0
+certificate/geometry.py	Verification program	MIT
+certificate/inputs/branches-19-384.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/branches-19-512.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/branches-19-768.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/branches-24-384.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/branches-24-512.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/branches-24-768.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/profiles-384.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/profiles-512.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/profiles-768.txt	Exact certificate input	CC-BY-4.0
+certificate/inputs/weights.json	Exact certificate input	CC-BY-4.0
+certificate/verify.py	Verification program	MIT
+check_files.py	Verification program	MIT
+licenses/CC-BY-4.0.txt	License text	License text
+licenses/MIT.txt	License text	License text
+metadata.json	Record metadata	CC-BY-4.0
+paper/main.pdf	Preprint	CC-BY-4.0
+paper/main.tex	Preprint source	CC-BY-4.0

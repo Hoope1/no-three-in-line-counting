@@ -1,0 +1,134 @@
+{
+  "title": "Counting no-three-in-line sets via conditional ranks and layer ratios",
+  "version": "1.2",
+  "document_date": "2026-12-22",
+  "resource_type": "Preprint",
+  "language": "en",
+  "creators": [
+    {
+      "name": "Markus Christian Schwankhardt",
+      "given_names": "Markus Christian",
+      "family_name": "Schwankhardt",
+      "orcid": "https://orcid.org/0009-0008-2895-7273"
+    }
+  ],
+  "description": "We study the number X(n) of subsets of the n by n square grid containing no three collinear points. We give an upper bound for log X(n) with leading coefficient 383861198950073 / 384000000000000 multiplying n log n and remainder O(n log log n). The strict gap below one implies X(n) = o(n!), also for inclusion-maximal sets. We use the last point of a uniformly ordered set to bound the ratio of adjacent layer sizes, then transport this bound using weighted line estimates and positive profiles. For comparison, Theorem 1 of Alswek's 17 December 2026 draft gives coefficient 1.075 on the full board. The archive includes the same PDF, its LaTeX source, exact certificate inputs and Python verification programs. This preprint has not undergone external peer review.",
+  "keywords": [
+    "no-three-in-line problem",
+    "discrete geometry",
+    "enumerative combinatorics",
+    "lattice points",
+    "computer-assisted proof"
+  ],
+  "review_status": "Preprint. No external peer review.",
+  "author_role": "Markus Christian Schwankhardt initiated and coordinated this study. He set the goal of bringing the exponent below one for all set sizes and called for two specific checks. Does the bound imply growth slower than factorial? Can counting insertion orders bias the count of distinct sets?",
+  "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical arguments, implementation, internal checks, literature review and writing. Claude (Anthropic) assisted with a separate numerical calculation, the literature review and revisions to Section 1. The weight-0 comparison involved Claude and then OpenAI ChatGPT. Codex reran both certificate checks on the final archive. These checks cover the computational part of the proof. Neither an independent human assessment nor historical priority is claimed.",
+  "works": [
+    {
+      "title": "Counting no-three-in-line sets via conditional ranks and layer ratios",
+      "file": "paper/main.pdf",
+      "source": "paper/main.tex"
+    }
+  ],
+  "licenses": [
+    {
+      "id": "CC-BY-4.0",
+      "scope": "Original text, manuscript source, documentation and original data in the files",
+      "text": "licenses/CC-BY-4.0.txt"
+    },
+    {
+      "id": "MIT",
+      "scope": "All three Python verification programs",
+      "text": "licenses/MIT.txt"
+    }
+  ],
+  "related_works": [
+    {
+      "relation": "References",
+      "identifier": "https://doi.org/10.5281/zenodo.25494966",
+      "title": "Exact Enumeration of No-Three-in-Line Configurations on the 11 × 11 Grid",
+      "version": "1.1"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/6ef36da0d39014a62ff1b29a125eabd445d8841a/followup/count/ranks/Ranks.tex",
+      "title": "Counting sets with no three in line. An entropy bound from truncated predictions"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/6ef36da0d39014a62ff1b29a125eabd445d8841a/followup/count/README.md",
+      "title": "Counting no-three-in-line sets by the entropy of an ordered sweep"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://doi.org/10.4153/CMB-1968-062-3",
+      "title": "The no-three-in-line problem"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://doi.org/10.1016/0097-3165(75)90043-6",
+      "title": "Some advances in the no-three-in-line problem"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://arxiv.org/abs/2603.00215",
+      "title": "On the Guy-Kelly Conjecture for the No-Three-In-Line Problem"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://arxiv.org/abs/2612.12629",
+      "title": "A discrete wavefront construction for the no-three-in-line problem"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://teorth.github.io/optimizationproblems/constants/98a.html",
+      "title": "Asymptotic lower density in the no-three-in-line problem"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://www.gutenberg.org/files/16713/16713-h/16713-h.htm",
+      "title": "Amusements in Mathematics, Puzzle 317"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://rstation.ai/problems/no_three_in_line/papers/24",
+      "title": "The no-three-in-line count at 50 ≤ n ≤ 800 against an exact independent-direction baseline and a tilted comparison functional",
+      "version": "3"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://rstation.ai/problems/no_three_in_line/papers/76",
+      "title": "Exact count profiles of no-three-in-line sets to n = 9: peaks, islands of completable futures, and a finite n = 10 forecast audit",
+      "version": "1"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://rstation.ai/problems/no_three_in_line/papers/140",
+      "title": "Unconditional Guy–Kelly Continuum Entropy Lower Bounds and Super-Exponential Cap Abundance in the No-Three-in-Line Problem",
+      "version": "1"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://rstation.ai/problems/no_three_in_line/papers/143",
+      "title": "Near-Linear Exponential Savings for Counting No-Three-in-Line Sets via Telescoping Composite Equidistribution and Entropy-to-L^1 Transfer",
+      "version": "1"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://rstation.ai/problems/no_three_in_line/papers/144",
+      "title": "Power-Saving Exponential Upper Bounds for Counting No-Three-in-Line Sets via M_0-Profile Conditioning, Variable-Spacing Squarefree Towers, and Capped Weighted Kleitman-Winston Containers",
+      "version": "1"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://rstation.ai/problems/no_three_in_line/papers/150",
+      "title": "Unconditional Exponential Cap-Counting Bounds on G_n via Totient-Proxy Supermartingales, Exact Low-Height Cutoffs, and Prefix-Cap Restart",
+      "version": "2"
+    },
+    {
+      "relation": "References",
+      "identifier": "https://rstation.ai/r/no_three_in_line/posts/27",
+      "title": "From finite repair searches to a uniform supply: proposed research priorities"
+    }
+  ]
+}
